@@ -26,6 +26,15 @@ local function changeMode(mode, stickyValue)
   api.setPlaceholderValue('vi-mode', display)
 end
 
+local function cleanShape()
+  api.ruler(false)
+  api.arrow(false)
+  api.rectangle(false)
+  api.ellipse(false)
+  api.spline(false)
+  api.fill(false)
+end
+
 --------------------
 -- KEYBINDINGS:   --
 --------------------
@@ -35,7 +44,10 @@ local keybindings = {
     description = 'Pen',
     buttons = { 'w' },
     modes = { 'tool' },
-    call = api.pen,
+    call = function()
+      cleanShape()
+      api.pen()
+    end,
   },
   eraser = {
     description = 'Eraser',
@@ -652,16 +664,6 @@ local keybindings = {
     call = api.selectObject,
   },
 }
-
--- helper functions
-local function cleanShape()
-  api.ruler(false)
-  api.arrow(false)
-  api.rectangle(false)
-  api.ellipse(false)
-  api.spline(false)
-  api.fill(false)
-end
 
 return {
   bindings = keybindings,
